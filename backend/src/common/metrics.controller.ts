@@ -7,7 +7,7 @@ import { MetricsAuthGuard } from './metrics-auth.guard';
 /**
  * Prometheus scrape endpoint (issue BE-141). Serves every gauge/counter/
  * summary/histogram the app records in OpenMetrics text format, including
- * the `managehub_manual_review_queue_depth` gauge maintained by the
+ * the `Berith_manual_review_queue_depth` gauge maintained by the
  * reconciliation cron — so the manual-review queue depth can be alerted on
  * externally (e.g. Prometheus + Alertmanager) rather than only via log
  * lines. Exempt from rate limiting (a scrape happens on its own fixed

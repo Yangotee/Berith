@@ -43,7 +43,7 @@ export interface ReconciliationSummary {
    * Stored-state mismatches this run detected against the authoritative
    * source (issue #1942) — every payment that was resolved, expired-swept, or
    * escalated because the ledger/provider/TTL truth disagreed with the stored
-   * status. Feeds the `managehub_reconciliation_mismatch_count` gauge.
+   * status. Feeds the `Berith_reconciliation_mismatch_count` gauge.
    */
   mismatches: number;
 }
@@ -525,10 +525,10 @@ export class ReconciliationService {
       await transport.sendMail({
         from,
         to: supportEmail,
-        subject: `${this.config.get<string>('COMPANY_NAME', 'ManageHub')} manual review queue alert`,
+        subject: `${this.config.get<string>('COMPANY_NAME', 'Berith')} manual review queue alert`,
         headers: outboundRequestHeaders(),
         text: template({
-          company: this.config.get<string>('COMPANY_NAME', 'ManageHub'),
+          company: this.config.get<string>('COMPANY_NAME', 'Berith'),
           depth,
           threshold,
         }),

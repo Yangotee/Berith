@@ -54,7 +54,7 @@ describe('HealthController', () => {
 
     expect(result).toMatchObject({
       status: 'ok',
-      service: 'managehub-backend',
+      service: 'Berith-backend',
       uptimeSeconds: 42.25,
     });
     expect(result.info).toMatchObject({ service: { status: 'up' } });

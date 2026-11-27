@@ -22,7 +22,7 @@ export default function AdminLayout({
           <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
             <Link href="/admin" className="flex items-center gap-2 text-lg font-semibold text-gray-900 dark:text-gray-50">
               <Landmark className="h-5 w-5 text-blue-600" />
-              ManageHub Admin
+              Berith Admin
             </Link>
             <div className="flex items-center gap-4">
               <UserMenu />

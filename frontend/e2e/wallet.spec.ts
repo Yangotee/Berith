@@ -11,7 +11,7 @@ import { SignJWT } from "jose";
  */
 async function signIn(page: import("@playwright/test").Page) {
   const secret = new TextEncoder().encode(
-    process.env.JWT_SECRET ?? "managehub-e2e-only-secret",
+    process.env.JWT_SECRET ?? "Berith-e2e-only-secret",
   );
   const token = await new SignJWT({ role: "user" })
     .setProtectedHeader({ alg: "HS256" })

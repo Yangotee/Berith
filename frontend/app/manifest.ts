@@ -2,9 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "ManageHub",
-    short_name: "ManageHub",
-    description: "Smart hub and workspace management for modern teams.",
+    name: "Berith",
+    short_name: "Berith",
+    description:
+      "A faith-centred Christian matchmaking platform in early development.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

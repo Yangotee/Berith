@@ -33,7 +33,7 @@ describe("buildContentSecurityPolicy", () => {
     const policy = directives(
       buildContentSecurityPolicy({
         NODE_ENV: "production",
-        NEXT_PUBLIC_API_URL: "https://api.managehub.app/v1",
+        NEXT_PUBLIC_API_URL: "https://api.Berith.app/v1",
         NEXT_PUBLIC_SENTRY_DSN: "https://abc@o123.ingest.sentry.io/456",
       }),
     );
@@ -45,7 +45,7 @@ describe("buildContentSecurityPolicy", () => {
     expect(policy.get("script-src")).not.toContain("'unsafe-eval'");
     expect(policy.get("connect-src")).toEqual([
       "'self'",
-      "https://api.managehub.app",
+      "https://api.Berith.app",
       "https://o123.ingest.sentry.io",
     ]);
     expect(policy.has("upgrade-insecure-requests")).toBe(true);

@@ -16,9 +16,9 @@ describe("getApiBaseUrl", () => {
 
   it("honours an explicit value and strips the trailing slash", () => {
     vi.stubEnv("NODE_ENV", "development");
-    vi.stubEnv("NEXT_PUBLIC_API_URL", "https://api.managehub.io/");
+    vi.stubEnv("NEXT_PUBLIC_API_URL", "https://api.Berith.io/");
 
-    expect(getApiBaseUrl()).toBe("https://api.managehub.io");
+    expect(getApiBaseUrl()).toBe("https://api.Berith.io");
   });
 
   it("throws a descriptive error when unset in production", () => {
@@ -37,21 +37,21 @@ describe("getApiBaseUrl", () => {
 });
 
 describe("getAppBaseUrl", () => {
-  it("falls back to https://managehub.app when unset", () => {
+  it("falls back to https://Berith.app when unset", () => {
     delete process.env.NEXT_PUBLIC_APP_URL;
 
-    expect(getAppBaseUrl()).toBe("https://managehub.app");
+    expect(getAppBaseUrl()).toBe("https://Berith.app");
   });
 
   it("honours an explicit value and strips the trailing slash", () => {
-    vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://staging.managehub.app//");
+    vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://staging.Berith.app//");
 
-    expect(getAppBaseUrl()).toBe("https://staging.managehub.app");
+    expect(getAppBaseUrl()).toBe("https://staging.Berith.app");
   });
 
   it("falls back instead of throwing on a malformed value", () => {
     vi.stubEnv("NEXT_PUBLIC_APP_URL", "not-a-url");
 
-    expect(getAppBaseUrl()).toBe("https://managehub.app");
+    expect(getAppBaseUrl()).toBe("https://Berith.app");
   });
 });

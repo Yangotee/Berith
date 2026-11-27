@@ -32,7 +32,7 @@ for your environment. Documented variables include:
   The browser then receives the API's host-only auth cookie on the frontend
   origin, where middleware can read it.
 - `NEXT_PUBLIC_APP_URL` - canonical origin of this frontend (defaults to
-  `https://managehub.app`).
+  `https://Berith.app`).
 - `NEXT_PUBLIC_SENTRY_*`, `NEXT_PUBLIC_GOOGLE_VERIFICATION` - optional
   observability and search-console settings.
 - `JWT_SECRET` (server-only) - used by `middleware.ts` to verify the session

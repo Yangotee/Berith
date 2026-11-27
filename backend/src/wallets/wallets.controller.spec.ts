@@ -37,7 +37,7 @@ describe('WalletsController', () => {
       createLinkChallenge: jest.fn().mockResolvedValue({
         nonce: 'n-1',
         expiresAt: new Date(),
-        message: 'ManageHub wallet link\n...',
+        message: 'Berith wallet link\n...',
       }),
       verifyAndLinkExternalWallet: jest.fn().mockResolvedValue(undefined),
       fundCustodialWallet: jest.fn().mockResolvedValue(undefined),
@@ -82,7 +82,7 @@ describe('WalletsController', () => {
       'user-1',
       'GADDRESS',
     );
-    expect(result.message).toContain('ManageHub wallet link');
+    expect(result.message).toContain('Berith wallet link');
   });
 
   it('verifies a link through the idempotency wrapper, keyed by the request body', async () => {

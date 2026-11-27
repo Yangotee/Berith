@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const password = "ManageHub-e2e-Password-2026";
+const password = "Berith-e2e-Password-2026";
 
 test("an authenticated admin can charge a member through the admin page", async ({
   browser,
@@ -43,7 +43,7 @@ test("an authenticated admin can charge a member through the admin page", async 
     process.env.E2E_ADMIN_EMAIL ?? "e2e-admin@example.com",
   );
   await adminPage.getByLabel("Password").fill(
-    process.env.E2E_ADMIN_PASSWORD ?? "ManageHub-e2e-Admin-2026",
+    process.env.E2E_ADMIN_PASSWORD ?? "Berith-e2e-Admin-2026",
   );
   await adminPage.getByRole("button", { name: "Sign in" }).click();
   await expect(adminPage).toHaveURL(/\/wallet$/);

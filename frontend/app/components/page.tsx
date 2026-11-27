@@ -14,7 +14,7 @@ export default function ComponentsPage() {
       <div className="mx-auto max-w-5xl space-y-10">
         <header className="space-y-2">
           <p className="text-sm font-medium uppercase tracking-wider text-gray-500">
-            ManageHub UI
+            Berith UI
           </p>
           <h1 className="text-3xl font-semibold tracking-tight">
             Component catalog

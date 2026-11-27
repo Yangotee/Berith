@@ -6,7 +6,7 @@ import {
 } from "@/lib/protected-routes";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://managehub.app";
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://Berith.app";
   const disallow = [
     ...protectedRoutePrefixes,
     ...authRoutePrefixes,

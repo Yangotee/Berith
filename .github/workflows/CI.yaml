@@ -20,13 +20,13 @@ jobs:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_USER: managehub
-          POSTGRES_PASSWORD: managehub
-          POSTGRES_DB: managehub
+          POSTGRES_USER: Berith
+          POSTGRES_PASSWORD: Berith
+          POSTGRES_DB: Berith
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U managehub"
+          --health-cmd "pg_isready -U Berith"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
@@ -34,9 +34,9 @@ jobs:
     env:
       DATABASE_HOST: localhost
       DATABASE_PORT: 5432
-      DATABASE_USERNAME: managehub
-      DATABASE_PASSWORD: managehub
-      DATABASE_NAME: managehub
+      DATABASE_USERNAME: Berith
+      DATABASE_PASSWORD: Berith
+      DATABASE_NAME: Berith
 
     defaults:
       run:
@@ -160,13 +160,13 @@ jobs:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_USER: managehub
-          POSTGRES_PASSWORD: managehub
-          POSTGRES_DB: managehub
+          POSTGRES_USER: Berith
+          POSTGRES_PASSWORD: Berith
+          POSTGRES_DB: Berith
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U managehub"
+          --health-cmd "pg_isready -U Berith"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
@@ -183,21 +183,21 @@ jobs:
     env:
       DATABASE_HOST: localhost
       DATABASE_PORT: 5432
-      DATABASE_USERNAME: managehub
-      DATABASE_PASSWORD: managehub
-      DATABASE_NAME: managehub
+      DATABASE_USERNAME: Berith
+      DATABASE_PASSWORD: Berith
+      DATABASE_NAME: Berith
       REDIS_HOST: localhost
       REDIS_PORT: 6379
       REDIS_DB: 0
       NODE_ENV: development
       PORT: 6100
-      JWT_SECRET: managehub-e2e-only-secret
-      PAYMENT_WEBHOOK_SECRET: managehub-e2e-webhook-secret
+      JWT_SECRET: Berith-e2e-only-secret
+      PAYMENT_WEBHOOK_SECRET: Berith-e2e-webhook-secret
       CORS_ORIGINS: http://localhost:3000
-      METRICS_ACCESS_TOKEN: managehub-e2e-metrics-token
+      METRICS_ACCESS_TOKEN: Berith-e2e-metrics-token
       WALLET_KMS_MASTER_KEY: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
       E2E_ADMIN_EMAIL: e2e-admin@example.com
-      E2E_ADMIN_PASSWORD: ManageHub-e2e-Admin-2026
+      E2E_ADMIN_PASSWORD: Berith-e2e-Admin-2026
 
     defaults:
       run:
@@ -233,14 +233,14 @@ jobs:
       - name: Start backend
         working-directory: backend
         run: |
-          nohup npm run start:prod > /tmp/managehub-e2e-backend.log 2>&1 &
+          nohup npm run start:prod > /tmp/Berith-e2e-backend.log 2>&1 &
           for attempt in {1..60}; do
             if curl --fail --silent http://localhost:6100/health >/dev/null; then
               exit 0
             fi
             sleep 2
           done
-          cat /tmp/managehub-e2e-backend.log
+          cat /tmp/Berith-e2e-backend.log
           exit 1
 
       - name: Setup Node.js

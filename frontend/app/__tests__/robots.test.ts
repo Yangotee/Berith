@@ -69,8 +69,8 @@ describe("robots", () => {
       ...authRoutePrefixes,
       ...publicCrawlerDisallowPrefixes,
     ]) {
-      expect(parser.isAllowed(`https://managehub.app${prefix}`, "*")).toBe(false);
-      expect(parser.isAllowed(`https://managehub.app${prefix}/child`, "*")).toBe(
+      expect(parser.isAllowed(`https://Berith.app${prefix}`, "*")).toBe(false);
+      expect(parser.isAllowed(`https://Berith.app${prefix}/child`, "*")).toBe(
         false,
       );
     }
@@ -85,6 +85,6 @@ describe("robots", () => {
   });
 
   it("publishes the sitemap on the configured base URL", () => {
-    expect(robots().sitemap).toContain("https://managehub.app/sitemap.xml");
+    expect(robots().sitemap).toContain("https://Berith.app/sitemap.xml");
   });
 });

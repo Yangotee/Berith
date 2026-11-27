@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const password = "ManageHub-e2e-Password-2026";
+const password = "Berith-e2e-Password-2026";
 
 test("registers, restores, logs out, and logs in through the real auth API", async ({
   page,

@@ -22,7 +22,7 @@ export interface WalletLinkMessageInput {
   expiresAt: Date;
 }
 
-export const WALLET_LINK_MESSAGE_PREFIX = 'ManageHub wallet link';
+export const WALLET_LINK_MESSAGE_PREFIX = 'Berith wallet link';
 
 export function buildWalletLinkMessage(input: WalletLinkMessageInput): string {
   const lines = [WALLET_LINK_MESSAGE_PREFIX, `user:${input.userId}`];

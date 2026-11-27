@@ -11,8 +11,8 @@ describe('MetricsController', () => {
   const renderPrometheus = jest
     .fn()
     .mockReturnValue(
-      '# TYPE managehub_manual_review_queue_depth gauge\n' +
-        'managehub_manual_review_queue_depth 3\n',
+      '# TYPE Berith_manual_review_queue_depth gauge\n' +
+        'Berith_manual_review_queue_depth 3\n',
     );
 
   beforeEach(async () => {
@@ -36,7 +36,7 @@ describe('MetricsController', () => {
 
   it('serves the manual-review queue depth on the scrape endpoint', () => {
     const body = controller.scrape();
-    expect(body).toContain('managehub_manual_review_queue_depth 3');
+    expect(body).toContain('Berith_manual_review_queue_depth 3');
     expect(service.renderPrometheus).toHaveBeenCalled();
   });
 

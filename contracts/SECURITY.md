@@ -9,7 +9,7 @@ Security fixes are applied to the latest released contract version and the
 
 Please report suspected vulnerabilities privately:
 
-- Email: security@managehub.example
+- Email: security@Berith.example
 - Or open a private GitHub security advisory for this repository.
 
 Do **not** open a public issue for a security report.

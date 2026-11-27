@@ -21,7 +21,7 @@ The signed message is built by `buildWalletLinkMessage`
 (`link-message.util.ts`) and is domain-separated and single-use:
 
 ```
-ManageHub wallet link
+Berith wallet link
 user:<userId>
 [address:<claimedAddress>]
 nonce:<nonce>

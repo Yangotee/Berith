@@ -167,7 +167,7 @@ describe("WalletStatusCard", () => {
         PROVISIONED_CUSTODIAL,
       );
       const challengeMessage =
-        "ManageHub wallet link\nuser:member-1\nnonce:test-nonce\nexpires:2099-01-01T00:00:00.000Z";
+        "Berith wallet link\nuser:member-1\nnonce:test-nonce\nexpires:2099-01-01T00:00:00.000Z";
       const challengeSpy = vi
         .spyOn(walletApi, "requestLinkChallenge")
         .mockResolvedValue({
@@ -196,7 +196,7 @@ describe("WalletStatusCard", () => {
         expect(screen.getByText("test-nonce")).toBeInTheDocument(),
       );
       expect(screen.getByText(/Sign this exact message/)).toBeInTheDocument();
-      expect(screen.getByText(/ManageHub wallet link/).textContent).toBe(
+      expect(screen.getByText(/Berith wallet link/).textContent).toBe(
         challengeMessage,
       );
       expect(
@@ -214,7 +214,7 @@ describe("WalletStatusCard", () => {
         nonce: "test-nonce",
         expiresAt: "2099-01-01T00:00:00Z",
         message:
-          "ManageHub wallet link\nuser:member-1\nnonce:test-nonce\nexpires:2099-01-01T00:00:00.000Z",
+          "Berith wallet link\nuser:member-1\nnonce:test-nonce\nexpires:2099-01-01T00:00:00.000Z",
       });
 
       renderCard();

@@ -4,7 +4,7 @@ test("creates a FIAT sandbox payment and confirms it on the payment return page"
   page,
 }) => {
   const email = `e2e-payment-${crypto.randomUUID()}@example.com`;
-  const password = "ManageHub-e2e-Password-2026";
+  const password = "Berith-e2e-Password-2026";
 
   await page.goto("/register");
   await page.getByLabel("Email").fill(email);

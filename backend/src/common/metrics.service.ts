@@ -33,21 +33,21 @@ export class MetricsService {
   private readonly histograms = new Map<string, Map<string, HistogramSample>>();
 
   recordPaymentTransition(from: string, to: string): void {
-    this.incrementCounter('managehub_payment_status_transitions_total', {
+    this.incrementCounter('Berith_payment_status_transitions_total', {
       from,
       to,
     });
   }
 
   recordReconciliationPass(durationMs: number): void {
-    this.observeSummary('managehub_reconciliation_pass_duration_seconds', {
+    this.observeSummary('Berith_reconciliation_pass_duration_seconds', {
       value: durationMs / 1000,
       labels: {},
     });
   }
 
   setManualReviewDepth(depth: number): void {
-    this.setGauge('managehub_manual_review_queue_depth', {}, depth);
+    this.setGauge('Berith_manual_review_queue_depth', {}, depth);
   }
 
   /**
@@ -57,13 +57,13 @@ export class MetricsService {
    * below accumulates the running total for rate-based alerting.
    */
   setReconciliationMismatchCount(count: number): void {
-    this.setGauge('managehub_reconciliation_mismatch_count', {}, count);
+    this.setGauge('Berith_reconciliation_mismatch_count', {}, count);
   }
 
   /** Running total of mismatches detected across reconciliation runs (issue #1942). */
   recordReconciliationMismatches(count: number): void {
     this.incrementCounter(
-      'managehub_reconciliation_mismatches_total',
+      'Berith_reconciliation_mismatches_total',
       {},
       count,
     );
@@ -79,7 +79,7 @@ export class MetricsService {
     to: string,
     source: string,
   ): void {
-    this.incrementCounter('managehub_payment_rejected_transitions_total', {
+    this.incrementCounter('Berith_payment_rejected_transitions_total', {
       from,
       to,
       source,
@@ -89,13 +89,13 @@ export class MetricsService {
   recordSettlementPayoutAttempt(
     result: 'submitted' | 'confirmed' | 'failed',
   ): void {
-    this.incrementCounter('managehub_settlement_payout_attempts_total', {
+    this.incrementCounter('Berith_settlement_payout_attempts_total', {
       result,
     });
   }
 
   recordSettlementPayoutFailure(): void {
-    this.incrementCounter('managehub_settlement_payout_failures_total', {});
+    this.incrementCounter('Berith_settlement_payout_failures_total', {});
   }
 
   /**
@@ -110,7 +110,7 @@ export class MetricsService {
     durationMs: number,
   ): void {
     this.observeHistogram(
-      'managehub_http_request_duration_seconds',
+      'Berith_http_request_duration_seconds',
       { route, method, status_code: String(statusCode) },
       durationMs / 1000,
     );
@@ -118,7 +118,7 @@ export class MetricsService {
 
   /** Counts a detected tenant credit-usage anomaly by metered resource. */
   recordCreditUsageSpike(resource: string): void {
-    this.incrementCounter('managehub_credit_usage_spikes_total', { resource });
+    this.incrementCounter('Berith_credit_usage_spikes_total', { resource });
   }
 
   /**
@@ -141,23 +141,23 @@ export class MetricsService {
     ];
     for (const [table, count] of perTable) {
       if (summary.dryRun) {
-        this.setGauge('managehub_retention_dry_run_rows', { table }, count);
+        this.setGauge('Berith_retention_dry_run_rows', { table }, count);
       } else {
         this.incrementCounter(
-          'managehub_retention_rows_deleted_total',
+          'Berith_retention_rows_deleted_total',
           { table },
           count,
         );
       }
     }
     this.setGauge(
-      'managehub_retention_last_run_timestamp_seconds',
+      'Berith_retention_last_run_timestamp_seconds',
       {},
       Math.floor(summary.at.getTime() / 1000),
     );
-    this.setGauge('managehub_retention_last_run_success', {}, 1);
+    this.setGauge('Berith_retention_last_run_success', {}, 1);
     this.setGauge(
-      'managehub_retention_last_run_dry_run',
+      'Berith_retention_last_run_dry_run',
       {},
       summary.dryRun ? 1 : 0,
     );
@@ -165,13 +165,13 @@ export class MetricsService {
 
   /** Counts a failed retention pass and marks the last run as unsuccessful. */
   recordRetentionFailure(occurredAt: Date): void {
-    this.incrementCounter('managehub_retention_failures_total', {});
+    this.incrementCounter('Berith_retention_failures_total', {});
     this.setGauge(
-      'managehub_retention_last_run_timestamp_seconds',
+      'Berith_retention_last_run_timestamp_seconds',
       {},
       Math.floor(occurredAt.getTime() / 1000),
     );
-    this.setGauge('managehub_retention_last_run_success', {}, 0);
+    this.setGauge('Berith_retention_last_run_success', {}, 0);
   }
 
   /**
@@ -186,17 +186,17 @@ export class MetricsService {
     remaining: number;
   }): void {
     this.incrementCounter(
-      'managehub_wallet_key_rotation_rows_total',
+      'Berith_wallet_key_rotation_rows_total',
       { result: 'rotated' },
       result.rotated,
     );
     this.incrementCounter(
-      'managehub_wallet_key_rotation_rows_total',
+      'Berith_wallet_key_rotation_rows_total',
       { result: 'failed' },
       result.failed,
     );
     this.setGauge(
-      'managehub_wallet_key_material_old_key_rows',
+      'Berith_wallet_key_material_old_key_rows',
       { key_id: result.keyId },
       result.remaining,
     );

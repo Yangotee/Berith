@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy the ManageHub contracts with the Stellar CLI and record the contract IDs.
+# Deploy the Berith contracts with the Stellar CLI and record the contract IDs.
 #
 # Usage: NETWORK=testnet SOURCE=<identity> bash contracts/scripts/deploy.sh
 set -euo pipefail

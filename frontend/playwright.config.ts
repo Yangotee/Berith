@@ -29,7 +29,7 @@ export default defineConfig({
       API_PROXY_TARGET: process.env.API_PROXY_TARGET ?? "http://localhost:6100",
       // A fixed test-only key keeps the frontend middleware and the local
       // backend on the same JWT contract when running Playwright manually.
-      JWT_SECRET: process.env.JWT_SECRET ?? "managehub-e2e-only-secret",
+      JWT_SECRET: process.env.JWT_SECRET ?? "Berith-e2e-only-secret",
     },
   },
 });

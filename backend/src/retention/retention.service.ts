@@ -286,10 +286,10 @@ export class RetentionService {
     await transport.sendMail({
       from,
       to: supportEmail,
-      subject: `${this.config.get<string>('COMPANY_NAME', 'ManageHub')} data retention failure alert`,
+      subject: `${this.config.get<string>('COMPANY_NAME', 'Berith')} data retention failure alert`,
       headers: outboundRequestHeaders(),
       text: template({
-        company: this.config.get<string>('COMPANY_NAME', 'ManageHub'),
+        company: this.config.get<string>('COMPANY_NAME', 'Berith'),
         occurredAt: alert.occurredAt.toISOString(),
         message: alert.message,
       }),

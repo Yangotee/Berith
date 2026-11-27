@@ -19,12 +19,12 @@ if (!process.env.NODE_ENV) {
 
 applyDefault('DATABASE_HOST', 'localhost');
 applyDefault('DATABASE_PORT', '5432');
-applyDefault('DATABASE_USERNAME', 'managehub');
-applyDefault('DATABASE_PASSWORD', 'managehub');
-// Dedicated e2e database so the suite never touches a developer's `managehub`
+applyDefault('DATABASE_USERNAME', 'Berith');
+applyDefault('DATABASE_PASSWORD', 'Berith');
+// Dedicated e2e database so the suite never touches a developer's `Berith`
 // (or any other) schema. Create it once with:
-//   docker exec mh-postgres createdb -U managehub managehub_e2e
-applyDefault('DATABASE_NAME', 'managehub_e2e');
+//   docker exec mh-postgres createdb -U Berith Berith_e2e
+applyDefault('DATABASE_NAME', 'Berith_e2e');
 
 applyDefault('REDIS_HOST', 'localhost');
 applyDefault('REDIS_PORT', '6379');

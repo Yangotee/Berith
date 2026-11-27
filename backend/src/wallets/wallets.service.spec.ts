@@ -602,7 +602,7 @@ describe('WalletsService', () => {
       expect(message).toBe(
         buildWalletLinkMessage({ userId: 'user-1', nonce, expiresAt }),
       );
-      expect(message).toContain('ManageHub wallet link');
+      expect(message).toContain('Berith wallet link');
       expect(message).toContain('user:user-1');
       expect(message).toContain(`nonce:${nonce}`);
       expect(message).toContain(`expires:${expiresAt.toISOString()}`);

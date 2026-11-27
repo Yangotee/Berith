@@ -7,7 +7,7 @@ import { AppDataSource } from '../src/database/data-source';
  * Prepares the e2e database before any suite runs (issue #1953).
  *
  * 1. Applies the checked-in migrations (the same command CI runs). On a
- *    fresh local `managehub_e2e` this builds the whole schema; in CI, where
+ *    fresh local `Berith_e2e` this builds the whole schema; in CI, where
  *    `migration:run` already ran, it is a no-op.
  * 2. Synchronizes the schema from the entities. The checked-in migrations do
  *    not yet create every table (e.g. `payment_confirmation_events` and

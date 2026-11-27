@@ -6,13 +6,13 @@ async function main() {
   const client = new Client({
     host: process.env.DATABASE_HOST ?? 'localhost',
     port: Number(process.env.DATABASE_PORT ?? 5432),
-    user: process.env.DATABASE_USERNAME ?? 'managehub',
-    password: process.env.DATABASE_PASSWORD ?? 'managehub',
-    database: process.env.DATABASE_NAME ?? 'managehub',
+    user: process.env.DATABASE_USERNAME ?? 'Berith',
+    password: process.env.DATABASE_PASSWORD ?? 'Berith',
+    database: process.env.DATABASE_NAME ?? 'Berith',
   });
 
   const email = process.env.E2E_ADMIN_EMAIL ?? 'e2e-admin@example.com';
-  const password = process.env.E2E_ADMIN_PASSWORD ?? 'ManageHub-e2e-Admin-2026';
+  const password = process.env.E2E_ADMIN_PASSWORD ?? 'Berith-e2e-Admin-2026';
   const passwordHash = await hash(password, 10);
 
   await client.connect();

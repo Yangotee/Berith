@@ -1,6 +1,29 @@
 # Soroban Contracts — Backend Integration Reference
 
-This directory contains the Soroban smart contract workspace for ManageHub.
+This directory contains the Soroban smart contract workspace for Berith.
+
+## Product scope and current status
+
+Berith's product vision includes optional shared wedding savings, refundable
+intent stakes and consent-based badges. Those are roadmap concepts, not
+contracts in this repository. The contracts currently present are:
+
+- `payment_escrow`: payment escrow with allow-listed token contracts and
+  admin-controlled release/refund operations.
+- `revenue_distribution`: admin-configured token distribution across
+  recipients using basis-point shares.
+
+Neither contract implements a Wedding Vault, per-partner contribution
+ownership, an intent stake or identity/faith badges. Do not treat payment
+escrow as shared wedding savings: its payer/beneficiary authorization model
+and administrative controls are different. Any future Wedding Vault must be
+designed and independently reviewed against the requirements in the root
+README before it handles funds.
+
+These contracts contain no intended profile, denomination, relationship,
+message or other personal data. Stellar addresses and transaction history
+are public. The backend's current integration uses an operator signing key;
+it is not a user-keyless substitute for a non-custodial wallet design.
 
 ## Backend ↔ Contract Interface
 
@@ -146,9 +169,10 @@ Amount-handling paths must use checked arithmetic (`checked_add` / `checked_sub`
 
 ## Workspace Crates
 
-| Crate             | Purpose                              |
-| ----------------- | ------------------------------------ |
-| `payment_escrow`  | Escrow lifecycle (create → release / refund) |
+| Crate | Purpose |
+| --- | --- |
+| `payment_escrow` | Payment escrow lifecycle (create → release / refund) |
+| `revenue_distribution` | Configurable on-chain revenue distribution |
 
 Additional crates (e.g. `resource_credits`, `staking_rewards`) should be added
 as workspace members in [`Cargo.toml`](Cargo.toml) as they are developed.

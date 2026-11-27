@@ -1,6 +1,6 @@
 import type { UserRole } from "@/lib/auth-types";
 
-const REDIRECT_BASE = "https://managehub.local";
+const REDIRECT_BASE = "https://Berith.local";
 
 export const MEMBER_LANDING_ROUTE = "/wallet";
 export const ADMIN_LANDING_ROUTE = "/admin";

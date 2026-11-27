@@ -1,4 +1,4 @@
-# ManageHub — Soroban contracts workspace
+# Berith — Soroban contracts workspace
 #
 # Unified build/test/deploy/clean targets spanning every crate in
 # contracts/ (CT-70). Run `make help` for the full target list.

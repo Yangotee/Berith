@@ -63,7 +63,7 @@ export class HealthController {
 
     return {
       ...result,
-      service: 'managehub-backend',
+      service: 'Berith-backend',
       uptimeSeconds: process.uptime(),
       timestamp: new Date().toISOString(),
     };

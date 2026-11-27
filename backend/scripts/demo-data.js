@@ -1,5 +1,5 @@
 /**
- * Deterministic local-development data for exercising the ManageHub API by
+ * Deterministic local-development data for exercising the Berith API by
  * hand. The seed contains three ACTIVE wallets (CUSTODIAL and EXTERNAL),
  * their CREDIT/DEBIT wallet-ledger entries, five FIAT payments spanning the
  * operational statuses, four balanced credit-ledger transactions, and two
@@ -45,7 +45,7 @@
  */
 const { Client } = require('pg');
 
-const DEMO_MARKER = 'managehub-demo-data-v1';
+const DEMO_MARKER = 'Berith-demo-data-v1';
 const DEFAULT_CURRENCY = (
   process.env.CREDITS_DEFAULT_CURRENCY || 'USD'
 ).toUpperCase();

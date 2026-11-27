@@ -1,6 +1,6 @@
 # Authentication model
 
-How ManageHub authenticates requests and sockets: what a token is, how it is
+How Berith authenticates requests and sockets: what a token is, how it is
 carried, how long it lives, what roles mean, and how the payments websocket
 authenticates. This file documents the code as it exists today; where the
 code has a known gap it is called out explicitly.

@@ -16,30 +16,28 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "ManageHub - Smart Hub & Workspace Management",
-    template: "%s | ManageHub",
+    default: "Berith — Christian courtship with purpose",
+    template: "%s | Berith",
   },
   description:
-    "Smart Hub & Workspace Management System for modern teams. Streamline operations, manage resources, and boost productivity with our comprehensive management platform.",
+    "A faith-centred Christian matchmaking platform in early development, built for adults seeking marriage with Christ at the centre.",
   keywords: [
-    "workspace management",
-    "hub management",
-    "team productivity",
-    "resource management",
-    "smart workspace",
-    "collaboration tools",
-    "project management",
+    "Christian matchmaking",
+    "Christian courtship",
+    "faith-centred dating",
+    "marriage",
+    "Stellar",
   ],
-  authors: [{ name: "ManageHub Team" }],
-  creator: "ManageHub",
-  publisher: "ManageHub",
+  authors: [{ name: "Berith Team" }],
+  creator: "Berith",
+  publisher: "Berith",
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL || "https://managehub.app",
+    process.env.NEXT_PUBLIC_APP_URL || "https://Berith.app",
   ),
   alternates: {
     canonical: "/",
@@ -48,27 +46,25 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "/",
-    title: "ManageHub - Smart Hub & Workspace Management",
+    title: "Berith — Christian courtship with purpose",
     description:
-      "Smart Hub & Workspace Management System for modern teams. Streamline operations, manage resources, and boost productivity with our comprehensive management platform.",
-    siteName: "ManageHub",
+      "A faith-centred Christian matchmaking platform in early development, built for adults seeking marriage with Christ at the centre.",
+    siteName: "Berith",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "ManageHub - Smart Hub & Workspace Management",
+        alt: "Berith — Christian courtship with purpose",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ManageHub - Smart Hub & Workspace Management",
+    title: "Berith — Christian courtship with purpose",
     description:
-      "Smart Hub & Workspace Management System for modern teams. Streamline operations, manage resources, and boost productivity.",
+      "A faith-centred Christian matchmaking platform in early development, built for adults seeking marriage with Christ at the centre.",
     images: ["/og-image.png"],
-    creator: "@managehubs",
-    site: "@managehubs",
   },
   robots: {
     index: true,

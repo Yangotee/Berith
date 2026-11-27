@@ -63,16 +63,19 @@ function basicAuthMiddleware(user: string, password: string) {
         }
       }
     }
-    res.setHeader('WWW-Authenticate', 'Basic realm="ManageHub API docs"');
+    res.setHeader('WWW-Authenticate', 'Basic realm="Berith API docs"');
     res.status(401).send('Authentication required');
   };
 }
 
 function buildDocumentConfig() {
   return new DocumentBuilder()
-    .setTitle('ManageHub API')
+    .setTitle('Berith API')
     .setDescription(
-      'ManageHub backend API.\n\n' +
+      'Berith is an early-development, faith-centred Christian matchmaking ' +
+        'platform. This API currently provides account, wallet, payment, ' +
+        'credits and administrative foundations; profiles, matching, chat, ' +
+        'Counsel Circle and Wedding Vault routes are not implemented yet.\n\n' +
         '## Payment state machine\n' +
         'INITIATED -> AWAITING_CONFIRMATION -> CONFIRMED | FAILED | EXPIRED\n' +
         'CONFIRMED -> REFUNDED | PARTIALLY_REFUNDED\n' +

@@ -5,8 +5,8 @@ import { Resource } from '@opentelemetry/resources';
 import { NodeSDK } from '@opentelemetry/sdk-node';
 import { SemanticResourceAttributes } from '@opentelemetry/semantic-conventions';
 
-const TRACER_NAME = 'managehub-backend';
-const DEFAULT_SERVICE_NAME = 'managehub-backend';
+const TRACER_NAME = 'Berith-backend';
+const DEFAULT_SERVICE_NAME = 'Berith-backend';
 const DEFAULT_SERVICE_VERSION = '0.0.1';
 const DEFAULT_TRACE_ENDPOINT = 'http://localhost:4318/v1/traces';
 

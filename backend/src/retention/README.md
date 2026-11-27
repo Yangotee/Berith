@@ -41,7 +41,7 @@ Set `DATA_RETENTION_DRY_RUN=true` (or call `RetentionService.purgeExpiredData`
 with `{ dryRun: true }`) to preview a pass without changing any row. A dry
 run reports the number of rows each table *would* lose and a bounded sample
 of their ids, both in the log line and on `/metrics`
-(`managehub_retention_dry_run_rows`). Use it before changing
+(`Berith_retention_dry_run_rows`). Use it before changing
 `DATA_RETENTION_MONTHS` so the blast radius of a window change is known in
 advance.
 
@@ -49,12 +49,12 @@ advance.
 
 A failed pass is no longer silent:
 
-- the failure is counted (`managehub_retention_failures_total`) and the
+- the failure is counted (`Berith_retention_failures_total`) and the
   last-run status is published on `/metrics`
-  (`managehub_retention_last_run_success`,
-  `managehub_retention_last_run_timestamp_seconds`,
-  `managehub_retention_last_run_dry_run`);
-- a successful pass increments `managehub_retention_rows_deleted_total`
+  (`Berith_retention_last_run_success`,
+  `Berith_retention_last_run_timestamp_seconds`,
+  `Berith_retention_last_run_dry_run`);
+- a successful pass increments `Berith_retention_rows_deleted_total`
   per table;
 - an SMTP alert is emailed to `SUPPORT_EMAIL`, reusing the same best-effort
   nodemailer path as the reconciliation and credit-spike alerts. Missing

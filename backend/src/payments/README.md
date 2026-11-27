@@ -104,17 +104,17 @@ metrics/observability backend is wired up yet.
 Each reconciliation run also records ledger/provider drift on `/metrics`
 (issue #1942) as:
 
-- `managehub_reconciliation_mismatch_count` (gauge) — mismatches detected by
+- `Berith_reconciliation_mismatch_count` (gauge) — mismatches detected by
   the **most recent** run. A mismatch is any payment whose stored status the
   run found out of line with the authoritative source: one the provider had
   already settled (resolved), one past its TTL (expired-swept), or one
   escalated to `MANUAL_REVIEW`.
-- `managehub_reconciliation_mismatches_total` (counter) — cumulative
+- `Berith_reconciliation_mismatches_total` (counter) — cumulative
   mismatches across all runs.
 
-**Alert threshold:** page when `managehub_reconciliation_mismatch_count` is
+**Alert threshold:** page when `Berith_reconciliation_mismatch_count` is
 non-zero on consecutive runs, or when
-`rate(managehub_reconciliation_mismatches_total[1h])` climbs — a single
+`rate(Berith_reconciliation_mismatches_total[1h])` climbs — a single
 non-zero sample can be a normal webhook-vs-poll race, but sustained drift
 means the webhook/confirmation path is failing and payments are only being
 settled by the reconciler.

@@ -4,7 +4,7 @@ import { z } from "zod";
 // backend's configured PORT (see backend/.env.example), so `npm run dev` on
 // the frontend reaches a locally running backend with no configuration.
 const DEV_API_BASE_URL = "http://localhost:6100";
-const FALLBACK_APP_BASE_URL = "https://managehub.app";
+const FALLBACK_APP_BASE_URL = "https://Berith.app";
 
 /**
  * An absolute http(s) URL, trimmed. Used with safeParse so invalid values are

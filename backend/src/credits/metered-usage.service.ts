@@ -349,9 +349,9 @@ export class MeteredUsageService {
       await transport.sendMail({
         from,
         to: supportEmail,
-        subject: `${this.config.get<string>('COMPANY_NAME', 'ManageHub')} credit usage spike alert`,
+        subject: `${this.config.get<string>('COMPANY_NAME', 'Berith')} credit usage spike alert`,
         text: template({
-          company: this.config.get<string>('COMPANY_NAME', 'ManageHub'),
+          company: this.config.get<string>('COMPANY_NAME', 'Berith'),
           tenantId: input.tenantId,
           resource: input.resource,
           windowMinutes: this.getUsageSpikeWindowMinutes(),

@@ -87,7 +87,7 @@ describe("wallet-api", () => {
         jsonResponse(200, {
           nonce: "n-1",
           expiresAt: "2099-01-01T00:00:00Z",
-          message: "ManageHub wallet link\nnonce:n-1",
+          message: "Berith wallet link\nnonce:n-1",
         }),
       );
 
@@ -96,7 +96,7 @@ describe("wallet-api", () => {
       expect(result).toEqual({
         nonce: "n-1",
         expiresAt: "2099-01-01T00:00:00Z",
-        message: "ManageHub wallet link\nnonce:n-1",
+        message: "Berith wallet link\nnonce:n-1",
       });
       const [url, init] = fetchMock.mock.calls[0];
       expect(String(url)).toContain("/wallets/link/challenge");
