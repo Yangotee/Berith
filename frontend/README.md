@@ -1,21 +1,23 @@
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Berith Web
 
-## Getting Started
+The Berith web application is built with Next.js App Router, React and
+TypeScript. Its public landing page describes the faith-centred matchmaking
+vision; the current signed-in app contains account, wallet and payment
+foundations. Profiles, matching, chat and courtship tools are not implemented
+yet.
 
-First, run the development server:
+## Development
 
 ```bash
+npm ci
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Run the backend separately
+for API-backed pages; see the repository root and `backend/README.md` for
+setup instructions.
 
 ## Configuration
 

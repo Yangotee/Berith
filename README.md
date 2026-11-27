@@ -50,6 +50,9 @@ Many dating apps aren't designed for Christians seeking marriage. They can encou
 
 ## ✨ Features
 
+The following is the **target** feature set; see the Roadmap and current
+implementation note above for delivery status.
+
 ### Core
 
 | Feature | Description |
@@ -124,9 +127,9 @@ Users can also read devotionals, take Bible quizzes and join the community feed.
                                     Stellar (Horizon, Soroban RPC)
 ```
 
-**Design principles**
+**Target design principles**
 
-- **Non-custodial first.** Users hold their own keys. The backend never sees a user's secret key.
+- **Non-custodial first.** Users should hold their own keys. The current backend also has an operator signing key for its optional escrow/payout workflow; it must never be confused with a user's key.
 - **The chain is the source of truth for money.** Payment and vault status is confirmed from Stellar, not from client claims.
 - **Privacy by default.** Photos, messages and Counsel Circle access are permission-gated.
 - **Nothing personal on-chain.** Names, messages, beliefs and relationship details are never written to the blockchain. Wallet addresses and transactions are publicly visible, and users are told this.
@@ -170,7 +173,7 @@ currently use pnpm workspaces, Turborepo or Prisma.
 
 ---
 
-## ⭐ Stellar Integration
+## ⭐ Target Stellar Integration
 
 | Use case | How it works |
 |---|---|
@@ -197,6 +200,10 @@ currently use pnpm workspaces, Turborepo or Prisma.
 ## 📜 Smart Contracts
 
 Contracts are written in **Rust** for **Soroban** and live in `contracts/`.
+The interfaces below describe roadmap contract designs, not deployed
+implementations. The current `payment_escrow` and `revenue_distribution`
+contracts are documented in [`contracts/README.md`](./contracts/README.md);
+they are not Wedding Vault, intent-stake or badge contracts.
 
 ### `wedding-vault`
 
@@ -340,9 +347,11 @@ require an AI `X-API-Key`.
 
 ---
 
-## 🤖 AI Assistant
+## 🤖 Planned AI Assistant
 
-The service in `apps/ai` uses FastAPI and Google Gemini with a Berith-specific system prompt.
+The planned service in `apps/ai` is not present in the current repository.
+When implemented, it is intended to use FastAPI and Google Gemini with a
+Berith-specific system prompt.
 
 **What it does**
 
@@ -399,18 +408,17 @@ The service in `apps/ai` uses FastAPI and Google Gemini with a Berith-specific s
 ## ✅ Testing
 
 ```bash
-pnpm test                      # JavaScript and TypeScript tests
-pnpm test:e2e                  # Web end-to-end tests
-pnpm run contracts:test        # Contract tests
-cd apps/ai && pytest -q        # AI service tests
+npm test                       # Frontend Vitest tests (from frontend/)
+npm run test:e2e               # Frontend Playwright tests (from frontend/)
+npm test                       # Backend Jest tests (from backend/)
+npm run test:e2e               # Backend E2E tests (from backend/)
+make test                      # Soroban contract tests (from repository root)
 ```
 
-- Test contracts locally and rehearse important flows on testnet.
-- Test wrong assets, wrong memos, underpayments, overpayments and duplicate payments.
-- Test that neither Wedding Vault partner can take the other's contribution alone.
-- Test changed, repeated and unfunded spending proposals.
-- Test slashing permissions, expired holds and appeals.
-- Test that revoked Counsel Circle members and intro links lose access.
+- The repository currently has automated tests for the frontend, API and
+  payment/revenue contracts.
+- Add the Wedding Vault, intent-stake, moderation and consent-access test
+  scenarios as those roadmap features are implemented.
 
 ---
 
@@ -478,7 +486,7 @@ Contributions are welcome.
 1. Check for an existing issue and comment before starting.
 2. Fork the repository and branch from `dev`: `git checkout -b feat/your-feature`.
 3. Make your changes and add tests.
-4. Run `pnpm lint && pnpm typecheck && pnpm test`, plus relevant contract or AI tests.
+4. Run the relevant frontend/backend test commands and `make test` for contract changes.
 5. Open a clear pull request against `dev`.
 
 **Guidelines**
