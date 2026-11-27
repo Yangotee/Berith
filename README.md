@@ -449,9 +449,10 @@ CI should run linting, type checks, all tests and contract builds on every pull 
 
 ### Phase 1: Foundation (MVP)
 
-- 🗓️ Sign-up, profiles and matching
+- 🛠️ Account registration/sign-in and wallet/payment foundations (profiles and matching are not included yet)
+- 🗓️ Faith-based profiles and matching
 - 🗓️ Mutual-accept chat, reporting, blocking and core safety controls
-- 🗓️ XLM and USDC payments on testnet
+- 🗓️ XLM and USDC payments on testnet (the current payment rail is not yet a complete consumer wallet)
 - 🗓️ XLM and USDC subscriptions
 - 🗓️ Daily devotionals
 
